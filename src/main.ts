@@ -1,26 +1,11 @@
-import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
-import { ValidationPipe } from '@nestjs/common';
+import { createApp } from './create-app';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const expressApp = await createApp();
+  const port = process.env.PORT ?? 3000;
 
-  app.enableCors();
-  app.setGlobalPrefix('api');
-
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transform: true,
-      transformOptions: {
-        enableImplicitConversion: true,
-      },
-    }),
-  );
-
-  await app.listen(process.env.PORT ?? 3000);
-
-  console.log(`Server is running on port ${process.env.PORT ?? 3000}`);
+  expressApp.listen(port, () => {
+    console.log(`Server is running on port ${port}`);
+  });
 }
 void bootstrap();

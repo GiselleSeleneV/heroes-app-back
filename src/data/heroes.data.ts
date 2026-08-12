@@ -1,4 +1,4 @@
-import { Hero } from 'src/heroes/entities/hero.entity';
+import { Hero } from '../heroes/entities/hero.entity';
 
 export const heroesData: Hero[] = [
   {

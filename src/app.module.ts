@@ -8,7 +8,7 @@ import { ServeStaticModule } from '@nestjs/serve-static';
   imports: [
     HeroesModule,
     ServeStaticModule.forRoot({
-      rootPath: join(__dirname, '..', 'public'),
+      rootPath: join(process.cwd(), 'public'),
     }),
   ],
   controllers: [],

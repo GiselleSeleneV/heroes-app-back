@@ -1,13 +1,9 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateHeroDto } from './dto/create-hero.dto';
 import { UpdateHeroDto } from './dto/update-hero.dto';
 import { Hero } from './entities/hero.entity';
-import { heroesData } from 'src/data/heroes.data';
-import { PaginationDto } from 'src/common/dto/pagination.dto';
+import { heroesData } from '../data/heroes.data';
+import { PaginationDto } from '../common/dto/pagination.dto';
 import { AdvancedSearchDto } from './dto/advande-search.dto';
 
 @Injectable()
@@ -116,47 +112,42 @@ export class HeroesService {
     const { name, team, category, universe, status, strength } =
       advancedSearchDto;
 
-    if (!name && !team && !category && !universe && !status && !strength) {
-      throw new BadRequestException(
-        'At least one search parameter is required',
-      );
-    }
-
     let filteredHeroes = [...this.heroes];
 
-    if (name) {
+    if (name?.trim()) {
+      const nameQuery = name.trim().toLowerCase();
       filteredHeroes = filteredHeroes.filter(
         (hero) =>
-          hero.name.toLowerCase().includes(name.toLowerCase()) ||
-          hero.alias.toLowerCase().includes(name.toLowerCase()),
+          hero.name.toLowerCase().includes(nameQuery) ||
+          hero.alias.toLowerCase().includes(nameQuery),
       );
     }
 
-    if (team) {
+    if (team?.trim()) {
       filteredHeroes = filteredHeroes.filter((hero) =>
-        hero.team.toLowerCase().includes(team.toLowerCase()),
+        hero.team.toLowerCase().includes(team.trim().toLowerCase()),
       );
     }
 
-    if (category) {
+    if (category?.trim()) {
       filteredHeroes = filteredHeroes.filter((hero) =>
-        hero.category.toLowerCase().includes(category.toLowerCase()),
+        hero.category.toLowerCase().includes(category.trim().toLowerCase()),
       );
     }
 
-    if (universe) {
+    if (universe?.trim()) {
       filteredHeroes = filteredHeroes.filter((hero) =>
-        hero.universe.toLowerCase().includes(universe.toLowerCase()),
+        hero.universe.toLowerCase().includes(universe.trim().toLowerCase()),
       );
     }
 
-    if (status) {
+    if (status?.trim()) {
       filteredHeroes = filteredHeroes.filter((hero) =>
-        hero.status.toLowerCase().includes(status.toLowerCase()),
+        hero.status.toLowerCase().includes(status.trim().toLowerCase()),
       );
     }
 
-    if (strength) {
+    if (strength != null && !Number.isNaN(strength)) {
       filteredHeroes = filteredHeroes.filter(
         (hero) => hero.strength >= strength,
       );

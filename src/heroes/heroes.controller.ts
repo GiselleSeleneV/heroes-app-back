@@ -10,7 +10,7 @@ import {
 } from '@nestjs/common';
 import { HeroesService } from './heroes.service';
 import { CreateHeroDto } from './dto/create-hero.dto';
-import { PaginationDto } from 'src/common/dto/pagination.dto';
+import { PaginationDto } from '../common/dto/pagination.dto';
 import { UpdateHeroDto } from './dto/update-hero.dto';
 import { AdvancedSearchDto } from './dto/advande-search.dto';
 import { Hero } from './entities/hero.entity';
